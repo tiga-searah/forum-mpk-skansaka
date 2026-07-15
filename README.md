@@ -10,13 +10,13 @@ This project serves as a digital bridge between the student body and the MPK. It
 
 The application is built using a modern and high-performance technology stack:
 
-- **Frontend**: [Astro](https://astro.build/) - A web framework for building fast, content-driven websites.
+- **Framework**: [SvelteKit](https://svelte.dev/docs/kit) - Full-stack framework for building fast web apps.
 - **UI Components**: [Svelte 5](https://svelte.dev/) - For interactive and reactive user interface elements.
 - **Styling**: [Tailwind CSS 4](https://tailwindcss.com/) - For a clean, responsive, and utility-first design.
-- **Backend/API**: [ElysiaJS](https://elysiajs.com/) - A fast and type-safe backend framework.
+- **Backend/API**: [ElysiaJS](https://elysiajs.com/) - A fast and type-safe backend framework, mounted at `/api`.
 - **Runtime**: [Bun](https://bun.sh/) - A fast all-in-one JavaScript runtime and package manager.
 - **Database/Storage**: [Firebase](https://firebase.google.com/) and [Vercel Blob](https://vercel.com/docs/storage/vercel-blob).
-- **Deployment**: [Vercel](https://vercel.com/) - Optimized for Astro and high availability.
+- **Deployment**: [Vercel](https://vercel.com/) via `@sveltejs/adapter-vercel`.
 
 ## Features
 
@@ -28,25 +28,28 @@ The application is built using a modern and high-performance technology stack:
 
 ## Project Structure
 
-The project follows a standard Astro and Svelte organization:
+The project follows a standard SvelteKit organization:
 
 ```text
 /
-├── public/              # Static assets (images, fonts, favicon)
+├── public/              # Static assets (favicon)
 ├── src/
 │   ├── api/             # ElysiaJS backend API definitions and routes
-│   ├── components/      # Shared Svelte and Astro components
+│   ├── components/      # Shared Svelte components
 │   │   └── ui/          # Shadcn UI component library
 │   ├── data/            # Static data, schemas, and constant definitions
 │   ├── hooks/           # Svelte runes and custom hooks
-│   ├── layouts/         # Common page layouts (Header, Footer, Meta tags)
-│   ├── lib/             # Core logic, Firebase config, and utility functions
-│   ├── pages/           # File-based routing for the application
-│   │   ├── admin/       # Management dashboard routes
-│   │   ├── api/         # API endpoint mounting
-│   │   └── blog/        # Public news and information routes
-│   └── styles/          # Global CSS and Tailwind CSS configuration
-├── astro.config.mjs     # Astro integration and build settings
+│   ├── lib/             # Core logic, Firebase config, assets, utilities
+│   │   └── assets/      # Local images optimized via @sveltejs/enhanced-img
+│   ├── routes/          # File-based routing (SvelteKit)
+│   │   ├── admin/       # Management dashboard routes (client-only)
+│   │   ├── api/[...slugs]/  # ElysiaJS mount point
+│   │   ├── blog/        # Public news and information routes
+│   │   └── i/[...path]/ # Blob image redirect
+│   ├── app.css          # Global CSS and Tailwind configuration
+│   └── app.html         # HTML shell
+├── svelte.config.js     # SvelteKit + adapter configuration
+├── vite.config.ts       # Vite plugins (SvelteKit, Tailwind, enhanced-img)
 ├── biome.json           # Linting and formatting configuration
 ├── package.json         # Dependencies and project scripts
 └── tsconfig.json        # TypeScript compiler configuration

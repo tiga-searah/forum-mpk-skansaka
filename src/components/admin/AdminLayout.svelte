@@ -1,24 +1,25 @@
 <script lang="ts">
+import Edit from "@lucide/svelte/icons/edit";
+import LayoutDashboard from "@lucide/svelte/icons/layout-dashboard";
+import Loader2 from "@lucide/svelte/icons/loader-2";
+import LogOut from "@lucide/svelte/icons/log-out";
+import MessageSquare from "@lucide/svelte/icons/message-square";
+import SettingsIcon from "@lucide/svelte/icons/settings";
+import ShieldCheck from "@lucide/svelte/icons/shield-check";
+import Users from "@lucide/svelte/icons/users";
+import X from "@lucide/svelte/icons/x";
 import { onMount } from "svelte";
 import { flip } from "svelte/animate";
 import * as Alert from "@/components/ui/alert/index.js";
-import Loader2 from "@lucide/svelte/icons/loader-2";
-import LogOut from "@lucide/svelte/icons/log-out";
-import X from "@lucide/svelte/icons/x";
-import ShieldCheck from "@lucide/svelte/icons/shield-check";
-import LayoutDashboard from "@lucide/svelte/icons/layout-dashboard";
-import Edit from "@lucide/svelte/icons/edit";
-import MessageSquare from "@lucide/svelte/icons/message-square";
-import Users from "@lucide/svelte/icons/users";
-import SettingsIcon from "@lucide/svelte/icons/settings";
-import { api } from "@/lib/eden/client";
 import {
-	adminState,
 	addToast,
-	removeToast,
+	adminState,
 	initAuth,
 	logout,
+	removeToast,
 } from "@/lib/adminState.svelte";
+import logoMpk from "@/lib/assets/logo-mpk.webp";
+import { api } from "@/lib/eden/client";
 
 let { children, activeSection = "dashboard" } = $props();
 
@@ -89,7 +90,7 @@ async function handleLogin(e: Event) {
   <div class="min-h-screen flex flex-col items-center justify-center bg-background px-4">
     <div class="w-full max-w-md mb-24 space-y-8">
       <div class="text-center space-y-2">
-        <img src="/images/logo-mpk.webp" alt="Logo" width="128" height="128" class="w-32 h-32 mx-auto mb-8" />
+        <img src={logoMpk} alt="Logo" width="128" height="128" class="w-32 h-32 mx-auto mb-8" />
         <h1 class="text-4xl font-black tracking-tight text-foreground">Admin Access</h1>
         <p class="text-muted-foreground">Otorisasi diperlukan untuk masuk ke dalam sistem.</p>
       </div>

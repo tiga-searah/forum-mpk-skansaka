@@ -1,0 +1,201 @@
+<script lang="ts">
+import { onMount } from "svelte";
+import MobileMenu from "@/components/MobileMenu.svelte";
+
+let { isAdmin = false } = $props();
+
+const adminLinks = [
+	{ name: "Beranda", href: "/" },
+	{ name: "Admin", href: "/admin" },
+];
+
+onMount(() => {
+	const navLinks = document.querySelectorAll(".nav-link");
+	const sections = ["home", "berita", "pengurus", "komisi", "kontak"];
+	const sectionElements = sections
+		.map((id) => document.getElementById(id))
+		.filter((el): el is HTMLElement => el !== null);
+
+	function setActiveLink(activeHref: string) {
+		const currentPath = window.location.pathname;
+		const isLandingPage = currentPath === "/" || currentPath === "/index.html";
+		const hrefMap: Record<string, string> = {
+			"#komisi": "#pengurus",
+		};
+
+		const mappedHref = hrefMap[activeHref] || activeHref;
+
+		navLinks.forEach((link) => {
+			const border = link.querySelector(".nav-border");
+			const href = link.getAttribute("href");
+			if (!href) return;
+
+			const isHashLink = href.includes("#");
+			let isActive = false;
+
+			if (isHashLink) {
+				const hash = href.substring(href.indexOf("#"));
+				isActive = isLandingPage && hash === mappedHref;
+
+				if (hash === "#berita" && currentPath.startsWith("/blog")) {
+					isActive = true;
+				}
+			} else {
+				const path = `/${currentPath.split("/")[1]}`;
+				isActive = path === href || `${path}/` === href;
+			}
+
+			if (isActive) {
+				link.classList.add("text-primary");
+				link.classList.remove("text-muted-foreground");
+				if (border) {
+					border.classList.remove("h-0");
+					border.classList.add("h-0.5");
+				}
+			} else {
+				link.classList.remove("text-primary");
+				link.classList.add("text-muted-foreground");
+				if (border) {
+					border.classList.remove("h-0.5");
+					border.classList.add("h-0");
+				}
+			}
+		});
+	}
+
+	const observer = new IntersectionObserver(
+		(entries) => {
+			entries.forEach((entry) => {
+				if (entry.isIntersecting) {
+					setActiveLink(`#${entry.target.id}`);
+				}
+			});
+		},
+		{ root: null, rootMargin: "-20% 0px -70% 0px", threshold: 0 },
+	);
+
+	sectionElements.forEach((section) => observer.observe(section));
+
+	function handleInitialState() {
+		const currentPath = window.location.pathname;
+		const isLandingPage = currentPath === "/" || currentPath === "/index.html";
+
+		if (currentPath.startsWith("/admin")) {
+			setActiveLink("/admin");
+		} else if (currentPath.startsWith("/blog")) {
+			setActiveLink("#berita");
+		} else if (window.location.hash) {
+			setActiveLink(window.location.hash);
+		} else if (window.scrollY < 100 && isLandingPage) {
+			setActiveLink("#home");
+		}
+	}
+
+	handleInitialState();
+
+	const onScroll = () => {
+		const currentPath = window.location.pathname;
+		const isLandingPage = currentPath === "/" || currentPath === "/index.html";
+		if (window.scrollY < 50 && isLandingPage) {
+			setActiveLink("#home");
+		}
+	};
+	window.addEventListener("scroll", onScroll, { passive: true });
+
+	return () => {
+		observer.disconnect();
+		window.removeEventListener("scroll", onScroll);
+	};
+});
+</script>
+
+<header class="sticky top-0 z-10 w-full shadow-md border-b border-white/10 backdrop-blur-xl">
+  <div class="container mx-auto px-4 h-16 flex items-center">
+    <!-- Mobile Menu Trigger -->
+    <div class="mobile-trigger items-center mr-2">
+      {#if isAdmin}
+        <MobileMenu links={adminLinks} />
+      {:else}
+        <MobileMenu />
+      {/if}
+    </div>
+
+    <!-- Name-->
+    <div class="flex items-center flex-1 md:flex-none">
+      <a href="/">
+        <h1 class="font-extrabold text-lg sm:text-xl text-primary hover:underline cursor-pointer tracking-tight">
+          MPK SMKN 1 KANDEMAN
+        </h1>
+      </a>
+    </div>
+
+    <!-- Desktop Nav -->
+    <nav class="desktop-nav items-center h-full gap-1 ml-auto">
+      {#if isAdmin}
+        <a href="/" class="nav-link relative h-full flex items-center px-4 text-sm font-bold text-muted-foreground transition-all hover:text-primary shrink-0 whitespace-nowrap group">
+          <span class="relative py-1">
+            Beranda
+            <div class="nav-border absolute -bottom-1 left-0 w-full h-0 bg-primary rounded-full transition-all"></div>
+          </span>
+        </a>
+        <a href="/admin" class="nav-link relative h-full flex items-center px-4 text-sm font-bold text-primary transition-all hover:text-primary shrink-0 whitespace-nowrap group">
+          <span class="relative py-1">
+            Admin
+            <div class="nav-border absolute -bottom-1 left-0 w-full h-0.5 bg-primary rounded-full transition-all"></div>
+          </span>
+        </a>
+      {:else}
+        <a href="/#home" class="nav-link relative h-full flex items-center px-4 text-sm font-bold text-muted-foreground transition-all hover:text-primary shrink-0 whitespace-nowrap group">
+          <span class="relative py-1">
+            Beranda
+            <div class="nav-border absolute -bottom-1 left-0 w-full h-0 bg-primary rounded-full transition-all"></div>
+          </span>
+        </a>
+        <a href="/#berita" class="nav-link relative h-full flex items-center px-4 text-sm font-bold text-muted-foreground transition-all hover:text-primary shrink-0 whitespace-nowrap group">
+          <span class="relative py-1">
+            Berita
+            <div class="nav-border absolute -bottom-1 left-0 w-full h-0 bg-primary rounded-full transition-all"></div>
+          </span>
+        </a>
+        <a href="/#pengurus" class="nav-link relative h-full flex items-center px-4 text-sm font-bold text-muted-foreground transition-all hover:text-primary shrink-0 whitespace-nowrap group">
+          <span class="relative py-1">
+            Pengurus
+            <div class="nav-border absolute -bottom-1 left-0 w-full h-0 bg-primary rounded-full transition-all"></div>
+          </span>
+        </a>
+        <a href="/#kontak" class="nav-link relative h-full flex items-center px-4 text-sm font-bold text-muted-foreground transition-all hover:text-primary shrink-0 whitespace-nowrap group">
+          <span class="relative py-1">
+            Kontak
+            <div class="nav-border absolute -bottom-1 left-0 w-full h-0 bg-primary rounded-full transition-all"></div>
+          </span>
+        </a>
+        <a href="/admin" class="nav-link relative h-full flex items-center px-4 text-sm font-bold text-muted-foreground transition-all hover:text-primary shrink-0 whitespace-nowrap group">
+          <span class="relative py-1">
+            Admin
+            <div class="nav-border absolute -bottom-1 left-0 w-full h-0 bg-primary rounded-full transition-all"></div>
+          </span>
+        </a>
+      {/if}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-trigger {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  @media (min-width: 768px) {
+    .desktop-nav {
+      display: flex;
+    }
+    .mobile-trigger {
+      display: none;
+    }
+  }
+</style>

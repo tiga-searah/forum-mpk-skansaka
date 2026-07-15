@@ -29,32 +29,15 @@ export function getImageUrl(path: string | undefined | null) {
 	return `/i/${path}`;
 }
 
+// ponytail: Astro's /_image endpoint is gone after the SvelteKit migration.
+// Return the raw URL; blob/remote images are served unoptimized. Width/height
+// args kept for call-site compatibility. Add a Vercel image proxy here if
+// payload size becomes a problem.
 export function getOptimizedImageUrl(
 	path: string | undefined | null,
-	width = 600,
-	height = 800,
-	format = "webp",
+	_width = 600,
+	_height = 800,
+	_format = "webp",
 ) {
-	const rawUrl = getImageUrl(path);
-	if (!rawUrl || rawUrl.startsWith("data:") || rawUrl.startsWith("blob:"))
-		return rawUrl;
-
-	// Determine base URL depending on whether we are in browser or SSR
-	const baseUrl =
-		typeof window !== "undefined"
-			? window.location.origin
-			: "http://localhost:4321";
-	const absoluteUrl = rawUrl.startsWith("http")
-		? rawUrl
-		: `${baseUrl}${rawUrl}`;
-
-	// Construct Astro's /_image endpoint URL
-	const params = new URLSearchParams({
-		href: absoluteUrl,
-		w: width.toString(),
-		h: height.toString(),
-		f: format,
-	});
-
-	return `/_image?${params.toString()}`;
+	return getImageUrl(path);
 }

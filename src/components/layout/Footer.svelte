@@ -1,0 +1,67 @@
+<script lang="ts">
+import Globe from "@lucide/svelte/icons/globe";
+import Mail from "@lucide/svelte/icons/mail";
+import instagramLogo from "@/lib/assets/instagram.webp?enhanced";
+</script>
+
+<footer class="bg-[#0f172a] text-gray-300 py-10 sm:py-12 md:py-16 border-t border-gray-800" id="kontak">
+  <div class="container mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 md:gap-12 mb-8 sm:mb-10 md:mb-12">
+      <!-- Col 1: About -->
+      <div class="flex flex-col gap-4 sm:gap-6">
+        <div class="flex items-center gap-3">
+          <span class="font-bold text-white tracking-tight text-sm sm:text-base">MPK SMKN 1 KANDEMAN</span>
+        </div>
+        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+          MPK SMK Negeri 1 Kandeman adalah wadah aspirasi dan kreativitas bagi seluruh siswa SMK Negeri 1 Kandeman. Kami hadir untuk mewujudkan iklim pendidikan yang progresif, inklusif, dan transparan.
+        </p>
+      </div>
+
+      <!-- Col 2: Menu -->
+      <div>
+        <h4 class="text-white font-bold tracking-wider text-xs sm:text-sm uppercase mb-4 sm:mb-6">Menu</h4>
+        <ul class="space-y-3 sm:space-y-4">
+          <li><a href="#" class="text-xs sm:text-sm text-gray-400 hover:text-primary transition-colors">Tentang Kami</a></li>
+          <li><a href="#" class="text-xs sm:text-sm text-gray-400 hover:text-primary transition-colors">Program Kerja</a></li>
+          <li><a href="#" class="text-xs sm:text-sm text-gray-400 hover:text-primary transition-colors">Ruang Aspirasi</a></li>
+          <li><a href="#" class="text-xs sm:text-sm text-gray-400 hover:text-primary transition-colors">Dokumentasi</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Kontak -->
+      <div>
+        <h4 class="text-white font-bold tracking-wider text-xs sm:text-sm uppercase mb-4 sm:mb-6">Kontak</h4>
+        <ul class="space-y-3 sm:space-y-4 mb-4 sm:mb-6">
+          <li>
+            <a href="mailto:mpksmkn1kandeman@gmail.com" class="text-xs sm:text-sm text-gray-400 hover:text-primary transition-colors flex items-center gap-2 sm:gap-3">
+              <Mail class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              mpksmkn1kandeman@gmail.com
+            </a>
+          </li>
+          <li>
+            <a href="https://mpkskansaka.vercel.app" class="text-xs sm:text-sm text-gray-400 hover:text-primary transition-colors flex items-center gap-2 sm:gap-3">
+              <Globe class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              mpkskansaka.vercel.app
+            </a>
+          </li>
+        </ul>
+        <div class="flex items-center gap-4">
+          <a href="https://www.instagram.com/mpk.skansaka/" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gray-800 flex items-center justify-center transition-all">
+            <enhanced:img src={instagramLogo} alt="Instagram" class="w-7 h-7 sm:w-8 sm:h-8 no-drag" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="pt-6 sm:pt-8 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+      <p class="text-[10px] sm:text-xs text-gray-500 text-center sm:text-left">
+        &copy; 2026 MPK SMKN 1 KANDEMAN. ALL RIGHTS RESERVED.
+      </p>
+      <div class="flex items-center gap-4 sm:gap-6">
+        <a href="#" class="text-[10px] sm:text-xs text-gray-500 hover:text-white transition-colors">PRIVACY POLICY</a>
+        <a href="#" class="text-[10px] sm:text-xs text-gray-500 hover:text-white transition-colors">TERMS OF SERVICE</a>
+      </div>
+    </div>
+  </div>
+</footer>

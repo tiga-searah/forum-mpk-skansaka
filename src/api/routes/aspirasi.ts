@@ -10,7 +10,7 @@ export default new Elysia({
 })
 	.get("/stats", async () => {
 		const result = await sheets.spreadsheets.values.get({
-			spreadsheetId: import.meta.env.ASPIRASI_SHEET_ID,
+			spreadsheetId: process.env.ASPIRASI_SHEET_ID,
 			range: "A2:G",
 		});
 		return {
@@ -20,16 +20,17 @@ export default new Elysia({
 				total: result.data.values?.length || 0,
 				info:
 					result.data.values?.filter(
-						(item) =>
+						(item: any) =>
 							item[4] === "Informasi/Saran (Hanya laporan perkembangan)",
 					).length || 0,
 				mid:
 					result.data.values?.filter(
-						(item) => item[4] === "Sedang (Perlu tindak lanjut rutin)",
+						(item: any) => item[4] === "Sedang (Perlu tindak lanjut rutin)",
 					).length || 0,
 				urgent:
 					result.data.values?.filter(
-						(item) => item[4] === "Darurat/Mendesak (Butuh penanganan segera)",
+						(item: any) =>
+							item[4] === "Darurat/Mendesak (Butuh penanganan segera)",
 					).length || 0,
 			},
 		};
@@ -40,14 +41,14 @@ export default new Elysia({
 		"/",
 		async () => {
 			const result = await sheets.spreadsheets.values.get({
-				spreadsheetId: import.meta.env.ASPIRASI_SHEET_ID,
+				spreadsheetId: process.env.ASPIRASI_SHEET_ID,
 				range: "A2:G",
 			});
 			return {
 				success: true,
 				message: "Data aspirasi berhasil diambil",
 				data:
-					result.data.values?.map((item) => ({
+					result.data.values?.map((item: any) => ({
 						email: item[1],
 						name: item[2],
 						class: item[3],

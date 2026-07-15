@@ -1,16 +1,16 @@
 <script lang="ts">
-import { onMount } from "svelte";
-import Loader2 from "@lucide/svelte/icons/loader-2";
-import Settings from "@lucide/svelte/icons/settings";
-import Save from "@lucide/svelte/icons/save";
 import ImageIcon from "@lucide/svelte/icons/image";
+import Loader2 from "@lucide/svelte/icons/loader-2";
+import Save from "@lucide/svelte/icons/save";
+import Settings from "@lucide/svelte/icons/settings";
 import Trash2 from "@lucide/svelte/icons/trash-2";
 import Upload from "@lucide/svelte/icons/upload";
 import { upload } from "@vercel/blob/client";
-import { api } from "@/lib/eden/client";
-import { adminState, addToast } from "@/lib/adminState.svelte";
-import { getOptimizedImageUrl } from "@/lib/utils";
+import { onMount } from "svelte";
 import { Skeleton } from "@/components/ui/skeleton/index.js";
+import { addToast, adminState } from "@/lib/adminState.svelte";
+import { api } from "@/lib/eden/client";
+import { getOptimizedImageUrl } from "@/lib/utils";
 import AdminLayout from "./AdminLayout.svelte";
 
 let isLoadingData = $state(false);

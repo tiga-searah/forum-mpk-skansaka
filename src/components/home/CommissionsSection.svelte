@@ -1,0 +1,148 @@
+<script lang="ts">
+import { onMount } from "svelte";
+import { getImageUrl } from "@/lib/utils";
+
+let { commissions = [] }: { commissions?: any[] } = $props();
+
+onMount(() => {
+	const cards = document.querySelectorAll("#komisi .group");
+
+	const onCardClick = (card: Element) => (e: Event) => {
+		const isMobile =
+			window.matchMedia("(max-width: 768px)").matches ||
+			"ontouchstart" in window;
+		if (!isMobile) return;
+
+		e.preventDefault();
+		e.stopPropagation();
+
+		const wasActive = card.classList.contains("is-active");
+		cards.forEach((c) => c.classList.remove("is-active"));
+		if (!wasActive) card.classList.add("is-active");
+	};
+
+	const handlers: Array<[Element, (e: Event) => void]> = [];
+	cards.forEach((card) => {
+		const h = onCardClick(card);
+		handlers.push([card, h]);
+		card.addEventListener("click", h);
+	});
+
+	const onDocClick = (e: Event) => {
+		const target = e.target as HTMLElement;
+		if (!target.closest("#komisi .group")) {
+			cards.forEach((c) => c.classList.remove("is-active"));
+		}
+	};
+	document.addEventListener("click", onDocClick);
+
+	return () => {
+		handlers.forEach(([card, h]) => card.removeEventListener("click", h));
+		document.removeEventListener("click", onDocClick);
+	};
+});
+</script>
+
+<section class="w-full bg-black overflow-hidden" id="komisi">
+  <!-- Section Title -->
+  <div class="bg-white py-12 sm:py-16 md:py-20 px-6 sm:px-8 md:px-16 lg:px-24">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8">
+      <div>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black text-gray-900 leading-none tracking-tighter uppercase">
+          KOMISI<br/>
+          <span class="text-primary">MPK </span>
+        </h2>
+      </div>
+      <div class="max-w-md">
+        <p class="text-gray-500 text-base sm:text-lg pb-4 sm:pb-6 font-medium leading-relaxed">
+          Dibawah naungan MPK, terdapat 4 Komisi yang menjadi ujung tombak roda organisasi yang berdedikasi tinggi.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Image Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2">
+    {#each commissions as komisi}
+      <div class="relative aspect-3/4 group overflow-hidden bg-gray-900">
+        <!-- Main Images -->
+        <img
+          src={getImageUrl(komisi.image)}
+          alt={komisi.name}
+          loading="lazy"
+          class="komisi-img absolute inset-0 w-full h-full border-l-2 border-r-2 border-b-2 border-black/10 object-cover group-hover:scale-105 transition-transform duration-300 scale-[1.02] no-drag"
+        />
+
+        <!-- Overlays -->
+        <div class="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent opacity-80 z-1 transition-opacity duration-200"></div>
+        <div class="komisi-color-overlay absolute inset-0 bg-linear-to-br from-blue-600/40 to-transparent opacity-0 group-hover:opacity-40 z-2 transition-opacity duration-200"></div>
+
+        <!-- Content -->
+        <div class="absolute inset-0 p-5 sm:p-6 md:p-8 lg:p-12 xl:p-16 flex flex-col justify-end">
+          <!-- Main Text -->
+          <div class="komisi-content relative z-1 transition-transform duration-500 group-hover:-translate-y-1">
+            <span class="text-primary font-black tracking-widest text-xs sm:text-sm uppercase block mb-2 sm:mb-3 md:mb-4">KOMISI {komisi.id}</span>
+            <h3 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black text-white mb-1 sm:mb-2 uppercase leading-none tracking-tighter">
+              {komisi.name}
+            </h3>
+            <p class="text-primary font-bold text-sm sm:text-base md:text-lg mb-3 sm:mb-4 md:mb-6 uppercase tracking-wider">{komisi.fullName}</p>
+
+            <p class="komisi-desc text-white/60 text-xs sm:text-sm md:text-base lg:text-lg max-w-md mb-4 sm:mb-6 md:mb-8 leading-relaxed italic group-hover:text-white transition-colors duration-300">
+              "{komisi.description}"
+            </p>
+
+            <!-- Expanded Details -->
+            <div class="komisi-details max-h-0 group-hover:max-h-[400px] opacity-0 group-hover:opacity-100 overflow-hidden transition-all duration-700 ease-in-out">
+              <div class="pt-4 sm:pt-6 md:pt-8 border-t border-white/20">
+                <!-- Coordinator -->
+                <div class="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6 md:mb-8">
+                  <div>
+                    <span class="text-[9px] sm:text-[10px] text-primary font-black uppercase tracking-[0.3em] block mb-1">Koordinator Komisi</span>
+                    <h4 class="text-base sm:text-lg md:text-xl font-bold text-white">{komisi.coordinator.name}</h4>
+                    <p class="text-white/50 text-xs sm:text-sm">{komisi.coordinator.class}</p>
+                  </div>
+                </div>
+
+                <!-- Members -->
+                <div>
+                  <span class="text-[9px] sm:text-[10px] text-white/40 font-black uppercase tracking-[0.3em] block mb-2 sm:mb-3 md:mb-4">Anggota Komisi</span>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-1.5 sm:gap-y-2">
+                    {#each komisi.members as member}
+                      <div class="flex items-center gap-2 sm:gap-3">
+                        <div class="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-primary/60"></div>
+                        <span class="text-xs sm:text-sm text-white/70 font-medium">{typeof member === 'string' ? member : `${member.name} (${member.class})`}</span>
+                      </div>
+                    {/each}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    {/each}
+  </div>
+</section>
+
+<style>
+  /* Mobile touch-active */
+  .group.is-active .komisi-img {
+    transform: scale(1.05);
+  }
+  .group.is-active .komisi-color-overlay {
+    opacity: 0.4;
+  }
+  .group.is-active .komisi-content {
+    transform: translateY(-0.25rem);
+  }
+  .group.is-active .komisi-desc {
+    color: white;
+  }
+  .group.is-active .komisi-details {
+    max-height: 280px;
+    opacity: 1;
+  }
+  .group.is-active .komisi-number {
+    color: rgba(255,255,255,0.2);
+  }
+</style>

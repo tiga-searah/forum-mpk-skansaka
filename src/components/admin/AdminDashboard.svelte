@@ -1,11 +1,11 @@
 <script lang="ts">
-import { onMount } from "svelte";
 import Loader2 from "@lucide/svelte/icons/loader-2";
-import Newspaper from "@lucide/svelte/icons/newspaper";
 import MessageSquare from "@lucide/svelte/icons/message-square";
-import { api } from "@/lib/eden/client";
-import { adminState } from "@/lib/adminState.svelte";
+import Newspaper from "@lucide/svelte/icons/newspaper";
+import { onMount } from "svelte";
 import { Skeleton } from "@/components/ui/skeleton/index.js";
+import { adminState } from "@/lib/adminState.svelte";
+import { api } from "@/lib/eden/client";
 import AdminLayout from "./AdminLayout.svelte";
 
 let isLoadingData = $state(false);

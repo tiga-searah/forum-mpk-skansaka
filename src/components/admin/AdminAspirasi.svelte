@@ -1,11 +1,11 @@
 <script lang="ts">
-import { onMount } from "svelte";
+import LinkIcon from "@lucide/svelte/icons/link";
 import Loader2 from "@lucide/svelte/icons/loader-2";
 import MessageSquare from "@lucide/svelte/icons/message-square";
-import LinkIcon from "@lucide/svelte/icons/link";
-import { api } from "@/lib/eden/client";
-import { adminState } from "@/lib/adminState.svelte";
+import { onMount } from "svelte";
 import { Skeleton } from "@/components/ui/skeleton/index.js";
+import { adminState } from "@/lib/adminState.svelte";
+import { api } from "@/lib/eden/client";
 import AdminLayout from "./AdminLayout.svelte";
 
 let aspirations: any[] = $state([]);

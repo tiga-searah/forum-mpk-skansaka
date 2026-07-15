@@ -14,7 +14,7 @@ export default new Elysia({
 		async ({ query }) => {
 			const { secret } = query;
 
-			if (secret !== import.meta.env.ADMIN_PASSWORD) {
+			if (secret !== process.env.ADMIN_PASSWORD) {
 				return {
 					success: false,
 					message: "Secret tidak valid",
@@ -24,7 +24,7 @@ export default new Elysia({
 			return {
 				success: true,
 				data: {
-					key: import.meta.env.ADMIN_XKEY,
+					key: process.env.ADMIN_XKEY,
 				},
 			};
 		},
@@ -58,7 +58,7 @@ export default new Elysia({
 	})
 	.delete("/images/*", async ({ params, set }) => {
 		const path = params["*"];
-		const baseUrl = import.meta.env.BLOB_BASE_URL;
+		const baseUrl = process.env.BLOB_BASE_URL;
 
 		if (!baseUrl) {
 			set.status = 500;

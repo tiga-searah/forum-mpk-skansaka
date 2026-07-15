@@ -14,7 +14,7 @@ export default new Elysia({
 				.collection("news")
 				.orderBy("createdAt", "desc")
 				.get();
-			const news = snapshot.docs.map((doc) => ({
+			const news = snapshot.docs.map((doc: any) => ({
 				id: doc.id,
 				...doc.data(),
 			}));

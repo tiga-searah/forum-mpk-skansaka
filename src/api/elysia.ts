@@ -1,9 +1,9 @@
 import { openapi } from "@elysia/openapi";
 import { Elysia, redirect } from "elysia";
 import aspirasi from "./routes/aspirasi";
+import config from "./routes/config";
 import misc from "./routes/misc";
 import news from "./routes/news";
-import config from "./routes/config";
 
 export const app = new Elysia({ prefix: "/api" })
 	.use(

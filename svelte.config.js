@@ -1,5 +1,16 @@
-import { vitePreprocess } from "@astrojs/svelte";
+import path from "node:path";
+import adapter from "@sveltejs/adapter-auto";
+import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 
-export default {
+/** @type {import('@sveltejs/kit').Config} */
+const config = {
 	preprocess: vitePreprocess(),
+	kit: {
+		adapter: adapter(),
+		alias: {
+			"@": path.resolve("./src"),
+		},
+	},
 };
+
+export default config;

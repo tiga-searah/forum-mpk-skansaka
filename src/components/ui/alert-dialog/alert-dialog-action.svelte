@@ -1,9 +1,9 @@
 <script lang="ts">
 import { AlertDialog as AlertDialogPrimitive } from "bits-ui";
 import {
-	buttonVariants,
-	type ButtonVariant,
 	type ButtonSize,
+	type ButtonVariant,
+	buttonVariants,
 } from "@/components/ui/button/index.js";
 import { cn } from "@/lib/utils.js";
 
