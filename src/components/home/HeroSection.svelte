@@ -3,12 +3,19 @@ import SendHorizontal from "@lucide/svelte/icons/send-horizontal";
 import { Button } from "@/components/ui/button";
 import logoMpk from "@/lib/assets/logo-mpk.webp?enhanced";
 import logoSmk from "@/lib/assets/logo-smk.webp?enhanced";
-import { getImageUrl } from "@/lib/utils";
+import { getOptimizedImageUrl } from "@/lib/utils";
 
 let { hero = null }: { hero?: { image?: string } | null } = $props();
 
-const heroImage = $derived(getImageUrl(hero?.image) || "/images/hero.webp");
+const heroImage = $derived(
+	hero?.image ? getOptimizedImageUrl(hero.image, 1920, undefined, 70) : "/images/hero.webp",
+);
 </script>
+
+<svelte:head>
+  <!-- Hero is the LCP element (CSS background), so preload it eagerly. -->
+  <link rel="preload" as="image" href={heroImage} fetchpriority="high" />
+</svelte:head>
 
 <section class="relative w-full overflow-hidden" id="home">
   <!-- Decorative Top  -->

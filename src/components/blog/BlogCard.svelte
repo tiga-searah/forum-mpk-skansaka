@@ -5,6 +5,7 @@ import Newspaper from "@lucide/svelte/icons/newspaper";
 import User from "@lucide/svelte/icons/user";
 import { marked } from "marked";
 import type { NewsItem } from "@/data/News";
+import { getImageSrcset, getOptimizedImageUrl } from "@/lib/utils";
 
 let { news, searchQuery = "" }: { news: NewsItem; searchQuery?: string } =
 	$props();
@@ -15,11 +16,8 @@ const excerptHtml = $derived(
 	}) as string,
 );
 
-const imageSrc = $derived(
-	news.image.startsWith("http") || news.image.startsWith("/")
-		? news.image
-		: `/i/${news.image}`,
-);
+const imageSrc = $derived(getOptimizedImageUrl(news.image, 640));
+const imageSrcset = $derived(getImageSrcset(news.image, 768));
 
 function highlightText(text: string, query: string) {
 	if (!query) return text;
@@ -49,8 +47,11 @@ function highlightText(text: string, query: string) {
         {#if news.image}
             <img
                 src={imageSrc}
+                srcset={imageSrcset}
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 alt={news.title}
                 loading="lazy"
+                decoding="async"
                 class="object-cover w-full h-full"
             />
         {:else}

@@ -1,6 +1,6 @@
 <script lang="ts">
 import { onMount } from "svelte";
-import { getImageUrl } from "@/lib/utils";
+import { getImageSrcset, getOptimizedImageUrl } from "@/lib/utils";
 
 let { commissions = [] }: { commissions?: any[] } = $props();
 
@@ -67,9 +67,12 @@ onMount(() => {
       <div class="relative aspect-3/4 group overflow-hidden bg-gray-900">
         <!-- Main Images -->
         <img
-          src={getImageUrl(komisi.image)}
+          src={getOptimizedImageUrl(komisi.image, 768)}
+          srcset={getImageSrcset(komisi.image, 1024)}
+          sizes="(min-width: 768px) 50vw, 100vw"
           alt={komisi.name}
           loading="lazy"
+          decoding="async"
           class="komisi-img absolute inset-0 w-full h-full border-l-2 border-r-2 border-b-2 border-black/10 object-cover group-hover:scale-105 transition-transform duration-300 scale-[1.02] no-drag"
         />
 

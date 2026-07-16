@@ -1,7 +1,7 @@
 <script lang="ts">
 import ChevronDown from "@lucide/svelte/icons/chevron-down";
 import { onMount } from "svelte";
-import { getImageUrl } from "@/lib/utils";
+import { getImageSrcset, getOptimizedImageUrl } from "@/lib/utils";
 
 let {
 	executive = null,
@@ -94,9 +94,12 @@ onMount(() => {
           <div class="exec-card relative aspect-3/4 rounded-[24px] sm:rounded-[32px] md:rounded-[40px] overflow-hidden border border-white/10 bg-[#0a0a0a] shadow-2xl transition-all duration-500 group-hover:border-amber-500/30">
             <!-- Main Images -->
             <img
-              src={getImageUrl(leader.image)}
+              src={getOptimizedImageUrl(leader.image, 768)}
+              srcset={getImageSrcset(leader.image, 768)}
+              sizes="(min-width: 1024px) 672px, (min-width: 640px) 90vw, 100vw"
               alt={leader.name}
               loading="lazy"
+              decoding="async"
               class="exec-img absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 scale-[1.02] no-drag"
             />
 
@@ -138,9 +141,12 @@ onMount(() => {
               <div class="relative group w-full max-w-md sm:max-w-lg md:max-w-none mx-auto">
                 <div class="exec-card relative aspect-3/4 rounded-[20px] sm:rounded-[24px] md:rounded-[32px] overflow-hidden border border-white/10 bg-[#0a0a0a] shadow-xl transition-all duration-500 group-hover:border-white/20">
                   <img
-                    src={getImageUrl(member.image)}
+                    src={getOptimizedImageUrl(member.image, 640)}
+                    srcset={getImageSrcset(member.image, 768)}
+                    sizes="(min-width: 768px) 50vw, 100vw"
                     alt={member.name}
                     loading="lazy"
+                    decoding="async"
                     class="exec-img absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 scale-[1.02] no-drag"
                   />
 
@@ -187,9 +193,12 @@ onMount(() => {
               <div class="relative group w-full max-w-sm sm:max-w-none mx-auto">
                 <div class="exec-card relative aspect-3/4 rounded-[16px] sm:rounded-[20px] md:rounded-[24px] overflow-hidden border border-white/10 bg-[#0a0a0a] shadow-lg transition-all duration-500 group-hover:border-white/20">
                   <img
-                    src={getImageUrl(member.image)}
+                    src={getOptimizedImageUrl(member.image, 480)}
+                    srcset={getImageSrcset(member.image, 640)}
+                    sizes="(min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
                     alt={member.name}
                     loading="lazy"
+                    decoding="async"
                     class="exec-img absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 scale-[1.02] no-drag"
                   />
 

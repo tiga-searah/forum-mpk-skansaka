@@ -5,6 +5,7 @@ import Newspaper from "@lucide/svelte/icons/newspaper";
 import User from "@lucide/svelte/icons/user";
 import { marked } from "marked";
 import type { NewsItem } from "@/data/News";
+import { getImageSrcset, getOptimizedImageUrl } from "@/lib/utils";
 
 let { news }: { news: NewsItem } = $props();
 
@@ -14,11 +15,8 @@ const contentHtml = $derived(
 	}) as string,
 );
 
-const imageSrc = $derived(
-	news.image && (news.image.startsWith("http") || news.image.startsWith("/"))
-		? news.image
-		: `/i/${news.image}`,
-);
+const imageSrc = $derived(getOptimizedImageUrl(news.image, 1024));
+const imageSrcset = $derived(getImageSrcset(news.image, 1280));
 </script>
 
 <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
@@ -49,7 +47,11 @@ const imageSrc = $derived(
         {#if news.image}
             <img
                 src={imageSrc}
+                srcset={imageSrcset}
+                sizes="(min-width: 896px) 896px, 100vw"
                 alt={news.title}
+                fetchpriority="high"
+                decoding="async"
                 class="relative aspect-video overflow-hidden rounded-xl shadow-lg mx-auto max-w-full h-auto object-cover border border-gray-100"
             />
         {:else}

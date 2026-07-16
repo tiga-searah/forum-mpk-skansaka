@@ -6,7 +6,7 @@ import Newspaper from "@lucide/svelte/icons/newspaper";
 import Search from "@lucide/svelte/icons/search";
 import User from "@lucide/svelte/icons/user";
 import type { NewsItem } from "@/data/News";
-import { getImageUrl } from "@/lib/utils";
+import { getImageSrcset, getOptimizedImageUrl } from "@/lib/utils";
 
 type NewsWithHtml = NewsItem & { excerptHtml: string };
 
@@ -40,11 +40,6 @@ function isNewItem(createdAt: string) {
 	return diffInHours < 24;
 }
 
-function newsImage(image: string) {
-	return image.startsWith("http") || image.startsWith("/")
-		? image
-		: `/i/${image}`;
-}
 </script>
 
 <section class="container mx-auto px-4 sm:px-6 py-8 sm:py-10 md:py-12" id="berita">
@@ -56,9 +51,12 @@ function newsImage(image: string) {
           <div class="relative aspect-video w-full overflow-hidden">
             {#if highlightNews.image}
               <img
-                src={newsImage(highlightNews.image)}
+                src={getOptimizedImageUrl(highlightNews.image, 1024)}
+                srcset={getImageSrcset(highlightNews.image, 1280)}
+                sizes="(min-width: 1024px) 66vw, 100vw"
                 alt={highlightNews.title}
                 loading="lazy"
+                decoding="async"
                 class="object-cover w-full h-full"
               />
             {:else}
@@ -154,9 +152,12 @@ function newsImage(image: string) {
           <div class="relative aspect-4/3 overflow-hidden">
             {#if newsItem.image}
               <img
-                src={newsImage(newsItem.image)}
+                src={getOptimizedImageUrl(newsItem.image, 480)}
+                srcset={getImageSrcset(newsItem.image, 640)}
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                 alt={newsItem.title}
                 loading="lazy"
+                decoding="async"
                 class="object-cover w-full h-full"
               />
             {:else}
